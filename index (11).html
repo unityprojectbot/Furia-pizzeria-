@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FURIA Magliana — Demo Sito Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Watermark diagonale fisso non bloccante -->
+  <div class="demo-watermark" aria-hidden="true">
+    <div class="demo-watermark__grid">
+      <span>DEMO</span><span>DEMO</span><span>DEMO</span><span>DEMO</span>
+      <span>DEMO</span><span>DEMO</span><span>DEMO</span><span>DEMO</span>
+      <span>DEMO</span><span>DEMO</span><span>DEMO</span><span>DEMO</span>
+      <span>DEMO</span><span>DEMO</span><span>DEMO</span><span>DEMO</span>
+    </div>
+  </div>
+
+  <!-- Header a 3 zone: Logo a sinistra, FURIA + DEMO al centro, Menu a 3 strisce a destra -->
+  <header class="site-header" id="top">
+    <a class="brand-logo" href="#top" aria-label="FURIA Magliana Home">
+      <svg viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" rx="9" fill="#18181b" stroke="#ff5b1f" stroke-width="2" />
+        <path d="M19.5 7.5C19.8 11.4 17.2 13.6 15.8 15.5C14.5 17.3 14.3 19.2 15.4 20.8C14.2 19.9 13.7 18.6 13.9 17.1C11.9 18.9 11 21.4 11.5 23.9C12.1 26.8 14.7 28.8 18 28.8C21.8 28.8 24.8 26 24.8 22.1C24.8 19.3 23.3 17.2 21.8 15.4C20.5 13.8 19.6 11.2 19.5 7.5Z" fill="#ff5b1f" />
+      </svg>
+    </a>
+
+    <div class="brand-center">
+      <span class="brand-name">FURIA</span>
+      <span class="brand-badge">DEMO</span>
+    </div>
+
+    <button class="burger-btn" id="burgerBtn" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="navDrawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Drawer navigazione -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Menu di navigazione" hidden>
+    <div class="drawer-head">
+      <div class="drawer-title">
+        <strong>FURIA MAGLIANA</strong>
+        <span>Demo non ufficiale · CIRFOOD</span>
+      </div>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Chiudi menu">&times;</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#format">Il format</a>
+      <a href="#galleria">Foto dal locale</a>
+      <a href="#menu">Menù e prezzi</a>
+      <a href="#orari">Orari e mappa</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <div class="drawer-actions">
+      <a class="btn btn--primary" href="tel:+393355221793">Chiama 335 522 1793</a>
+      <a class="btn btn--ghost" href="https://www.cirfood.com/it/ristorazione-commerciale/trova-locali/furia-magliana" target="_blank" rel="noopener noreferrer">Scheda CIRFOOD</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__pill">Via della Magliana, 199 · Roma</div>
+        <h1 class="hero__title">
+          LA PIZZA AL TAGLIO<br />
+          CHE <span>SPACCA</span> ALLA<br />
+          MAGLIANA
+        </h1>
+        <p class="hero__sub">
+          Format romano di pizza di strada (CIRFOOD, 2026): pizze classiche base rossa e bianca, pala, crostini, calzoni, baciate/ripiene, fritti e dolci.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#menu">Vedi il Menù</a>
+          <a class="btn btn--ghost" href="#contatti">Contatti e Info</a>
+        </div>
+        <ul class="hero__checks">
+          <li>✓ Teglia romana</li>
+          <li>✓ Fritti al banco</li>
+          <li>✓ Asporto veloce</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Format -->
+    <section class="section" id="format">
+      <div class="container">
+        <span class="eyebrow">IL FORMAT</span>
+        <h2 class="section__title">FURIA — <span>PIZZA DI STRADA</span></h2>
+        <p class="section__lead">
+          Bozza dimostrativa basata sui dati pubblici del locale in Via della Magliana, 199 (con riferimento anche all'altra sede del format in Viale Ippocrate, 16). Listino e prezzi da confermare al banco.
+        </p>
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>Base Rossa &amp; Bianca</h3>
+            <p>Tagli al peso (€/hg) con classiche, crostini, calzoni e pizze baciate o ripiene.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Pizza Pala</h3>
+            <p>Tagli al peso dedicate a chi cerca una crosta croccante e condimenti mirati.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Fritti &amp; Dolci</h3>
+            <p>Supplì, crocchette, bevande e dolci Furia pronti per pausa pranzo o cena.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galleria 3 foto (canvas + supporto file locali) -->
+    <section class="section section--alt" id="galleria">
+      <div class="container">
+        <span class="eyebrow">DAL LOCALE</span>
+        <h2 class="section__title">FOTO <span>PIATTI &amp; TEGLIE</span></h2>
+        <p class="section__lead">
+          Anteprime pulite senza barre del telefono. Metti i file nella cartella del sito (<code>suppli.png</code>, <code>teglie-bianche.png</code>, <code>teglie-rosse.png</code>) oppure caricali dal pulsante qui sotto per sostituirli al volo nel browser.
+        </p>
+
+        <div class="photo-override">
+          <label class="btn btn--ghost btn--sm" for="photoInput">Carica ritagli locali</label>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden />
+          <button class="btn btn--ghost btn--sm" id="resetPhotosBtn" type="button">Ripristina anteprime</button>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="photo-card" data-slot="0">
+            <div class="photo-card__media">
+              <canvas id="canvasPhoto0" width="640" height="480" aria-label="Supplì e fritti"></canvas>
+              <img id="imgPhoto0" alt="Supplì e fritti FURIA Magliana" hidden />
+            </div>
+            <figcaption>
+              <strong>Supplì &amp; Fritti</strong>
+              <span>Panatura croccante e cuore filante</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-slot="1">
+            <div class="photo-card__media">
+              <canvas id="canvasPhoto1" width="640" height="480" aria-label="Teglie bianche"></canvas>
+              <img id="imgPhoto1" alt="Teglie bianche FURIA Magliana" hidden />
+            </div>
+            <figcaption>
+              <strong>Teglie Bianche</strong>
+              <span>Prosciutto, formaggi e farciture</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-slot="2">
+            <div class="photo-card__media">
+              <canvas id="canvasPhoto2" width="640" height="480" aria-label="Teglie rosse"></canvas>
+              <img id="imgPhoto2" alt="Teglie rosse FURIA Magliana" hidden />
+            </div>
+            <figcaption>
+              <strong>Teglie Rosse</strong>
+              <span>Pomodoro, melanzane, zucca e basilico</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu interattivo -->
+    <section class="section" id="menu">
+      <div class="container">
+        <span class="eyebrow">IL BANCO</span>
+        <h2 class="section__title">MENÙ <span>INTERATTIVO</span></h2>
+        <p class="section__lead">
+          Voci e unità/prezzi letti dal foglio fotografato (dove una cifra in foto è poco leggibile è indicata come <em>da verificare</em>).
+        </p>
+
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Categorie menù">
+          <button class="filter-btn is-active" type="button" data-cat="tutte">Tutte</button>
+          <button class="filter-btn" type="button" data-cat="rosse">Base Rossa</button>
+          <button class="filter-btn" type="button" data-cat="bianche">Base Bianca</button>
+          <button class="filter-btn" type="button" data-cat="pala">Pizza Pala</button>
+          <button class="filter-btn" type="button" data-cat="crostini">Crostini &amp; Ripiene</button>
+          <button class="filter-btn" type="button" data-cat="calzoni">Calzoni</button>
+          <button class="filter-btn" type="button" data-cat="fritti">Fritti</button>
+          <button class="filter-btn" type="button" data-cat="bevande">Bevande &amp; Dolci</button>
+        </div>
+
+        <div class="menu-list" id="menuList"></div>
+      </div>
+    </section>
+
+    <!-- Orari e mappa -->
+    <section class="section section--alt" id="orari">
+      <div class="container">
+        <span class="eyebrow">PASSA A TROVARCI</span>
+        <h2 class="section__title">ORARI &amp; <span>DOVE SIAMO</span></h2>
+
+        <div class="info-grid">
+          <div class="card">
+            <ul class="hours-list">
+              <li><span>Lunedì – Giovedì</span><strong>09:00 – 21:00</strong></li>
+              <li><span>Venerdì – Sabato</span><strong>09:00 – 22:00</strong></li>
+              <li><span>Domenica</span><strong>09:00 – 21:00</strong></li>
+            </ul>
+            <div class="address-box">
+              <span class="mini-label">INDIRIZZO ESATTO</span>
+              <strong>Via della Magliana, 199, 00146 Roma RM</strong>
+              <p>Altra sede format: Viale Ippocrate, 16 · Roma</p>
+            </div>
+          </div>
+
+          <div class="card map-card">
+            <div class="map-pin" aria-hidden="true">📍</div>
+            <h3>RAGGIUNGI FURIA IN UN CLIC</h3>
+            <p>Apri il navigatore su Google Maps per arrivare davanti al locale su Via della Magliana.</p>
+            <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&query=Via+della+Magliana+199+Roma" target="_blank" rel="noopener noreferrer">Apri in Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contatti -->
+    <section class="section" id="contatti">
+      <div class="container">
+        <span class="eyebrow">ORDINI &amp; INFO</span>
+        <h2 class="section__title">CONTATTI <span>DIRETTI</span></h2>
+        <p class="section__lead">
+          Nessun canale WhatsApp ufficiale indicato. Per informazioni o richieste relative alla demo puoi usare il telefono o il modulo qui sotto.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-stack">
+            <a class="contact-tile" href="tel:+393355221793">
+              <span class="mini-label">TELEFONO</span>
+              <strong>335 522 1793</strong>
+            </a>
+            <a class="contact-tile" href="https://www.cirfood.com/it/ristorazione-commerciale/trova-locali/furia-magliana" target="_blank" rel="noopener noreferrer">
+              <span class="mini-label">SCHEDA UFFICIALE FORMAT</span>
+              <strong>CIRFOOD — FURIA Magliana ↗</strong>
+            </a>
+            <div class="contact-tile contact-tile--muted">
+              <span class="mini-label">AUTORE DEMO (CONTATTO BOZZA)</span>
+              <strong>Damiano Fantasia · Fantasydamy@gmail.com</strong>
+            </div>
+          </div>
+
+          <form class="card inquiry-form" id="inquiryForm">
+            <h3>Richiesta info / Bozza</h3>
+            <label>
+              Nome o locale
+              <input type="text" name="name" required placeholder="Es. FURIA Magliana" />
+            </label>
+            <label>
+              Email di risposta
+              <input type="email" name="email" required placeholder="nome@esempio.it" />
+            </label>
+            <label>
+              Messaggio
+              <textarea name="message" rows="3" required placeholder="Conferma prezzi, aggiornamenti o note..."></textarea>
+            </label>
+            <button class="btn btn--primary" type="submit">Invia richiesta</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>FURIA Magliana — Bozza DEMO non ufficiale</span>
+      <span>Demo curata da Damiano Fantasia (Fantasydamy@gmail.com)</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
