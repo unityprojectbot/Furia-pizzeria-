@@ -18,9 +18,16 @@ const drawerBackdrop = document.getElementById("drawerBackdrop");
 function setDrawer(open) {
   navDrawer.hidden = !open;
   drawerBackdrop.hidden = !open;
+  navDrawer.classList.toggle("is-open", open);
   burgerBtn.setAttribute("aria-expanded", String(open));
   document.body.style.overflow = open ? "hidden" : "";
 }
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !navDrawer.hidden) {
+    setDrawer(false);
+  }
+});
 
 burgerBtn.addEventListener("click", () => setDrawer(true));
 drawerClose.addEventListener("click", () => setDrawer(false));
