@@ -9,31 +9,75 @@ const MENU_ITEMS = [
   { cat: "bevande", name: "Bevande & Dolci Furia", note: "Acqua, bibite, birre, dolci della casa", price: "Da verificare al banco" }
 ];
 
-// Drawer navigazione
+// Drawer navigazione (gestione blindata su mobile/GitHub Pages)
 const burgerBtn = document.getElementById("burgerBtn");
 const drawerClose = document.getElementById("drawerClose");
 const navDrawer = document.getElementById("navDrawer");
 const drawerBackdrop = document.getElementById("drawerBackdrop");
 
 function setDrawer(open) {
-  navDrawer.hidden = !open;
-  drawerBackdrop.hidden = !open;
-  navDrawer.classList.toggle("is-open", open);
-  burgerBtn.setAttribute("aria-expanded", String(open));
-  document.body.style.overflow = open ? "hidden" : "";
+  if (!navDrawer || !drawerBackdrop || !burgerBtn) return;
+
+  if (open) {
+    navDrawer.hidden = false;
+    drawerBackdrop.hidden = false;
+    navDrawer.removeAttribute("hidden");
+    drawerBackdrop.removeAttribute("hidden");
+    navDrawer.classList.add("is-open");
+    drawerBackdrop.classList.add("is-open");
+    navDrawer.style.display = "flex";
+    drawerBackdrop.style.display = "block";
+    navDrawer.style.transform = "translateX(0)";
+    burgerBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  } else {
+    navDrawer.classList.remove("is-open");
+    drawerBackdrop.classList.remove("is-open");
+    navDrawer.style.transform = "translateX(100%)";
+    navDrawer.style.display = "none";
+    drawerBackdrop.style.display = "none";
+    navDrawer.hidden = true;
+    drawerBackdrop.hidden = true;
+    navDrawer.setAttribute("hidden", "");
+    drawerBackdrop.setAttribute("hidden", "");
+    burgerBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+}
+
+function bindTap(el, handler) {
+  if (!el) return;
+  let locked = false;
+  const run = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (locked) return;
+    locked = true;
+    handler(event);
+    setTimeout(() => { locked = false; }, 220);
+  };
+  el.addEventListener("click", run);
+  el.addEventListener("touchend", run, { passive: false });
+}
+
+setDrawer(false);
+
+bindTap(burgerBtn, () => setDrawer(true));
+bindTap(drawerClose, () => setDrawer(false));
+bindTap(drawerBackdrop, () => setDrawer(false));
+
+if (navDrawer) {
+  navDrawer.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      setDrawer(false);
+    });
+  });
 }
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !navDrawer.hidden) {
+  if (event.key === "Escape" && navDrawer && !navDrawer.hidden) {
     setDrawer(false);
   }
-});
-
-burgerBtn.addEventListener("click", () => setDrawer(true));
-drawerClose.addEventListener("click", () => setDrawer(false));
-drawerBackdrop.addEventListener("click", () => setDrawer(false));
-navDrawer.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setDrawer(false));
 });
 
 // Rendering menù filtrabile
